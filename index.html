@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <title>Zain Syed Portfolio</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Network &amp; security co-op student at Carleton University — projects, experience, and résumé.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zain Syed - Portfolio">
+<meta property="og:description" content="Network & security co-op student at Carleton University — projects, experience, and résumé.">
+<meta property="og:url" content="https://zain176121.github.io/">
+<meta property="og:image" content="https://zain176121.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="672">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zain Syed - Portfolio">
+<meta name="twitter:description" content="Network & security co-op student at Carleton University.">
+<meta name="twitter:image" content="https://zain176121.github.io/assets/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -111,28 +123,18 @@
   .photo-collage{position:relative; height:440px;}
   .photo-main{
     position:absolute; inset:0 48px 0 0; border-radius:16px;
-    background:
-      linear-gradient(160deg, rgba(20,8,10,0.0) 0%, rgba(20,8,10,0.25) 60%),
-      repeating-linear-gradient(135deg, #3a1016 0 2px, #2a0c10 2px 4px),
-      linear-gradient(200deg,#4a1a1e 0%, #2b0d10 55%, #190709 100%);
     border:1px solid var(--line);
     box-shadow:var(--shadow);
-    display:flex; align-items:flex-end; padding:20px;
+    overflow:hidden;
   }
+  .photo-main img{width:100%; height:100%; object-fit:cover; object-position:50% 8%; display:block;}
   .photo-skyline{
     position:absolute; right:0; bottom:-28px; width:58%; height:220px;
     border-radius:14px; border:1px solid var(--line);
-    background:
-      linear-gradient(0deg, rgba(8,12,22,0.35), rgba(8,12,22,0) 55%),
-      linear-gradient(200deg, #0d2847 0%, #0a1830 55%, #060c1c 100%);
     box-shadow:var(--shadow);
-    display:flex; align-items:flex-end; padding:16px;
+    overflow:hidden;
   }
-  .photo-caption{
-    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#E9E2D6;
-    background:rgba(10,8,8,0.35); padding:5px 9px; border-radius:5px; line-height:1.4;
-  }
-  .photo-skyline .photo-caption{color:#CFE0F5; background:rgba(6,10,20,0.4);}
+  .photo-skyline img{width:100%; height:100%; object-fit:cover; object-position:50% 35%; display:block;}
 
   /* SECTION SCAFFOLD */
   section{padding:88px 0;}
@@ -303,10 +305,10 @@
     </div>
     <div class="photo-collage">
       <div class="photo-main">
-        <span class="photo-caption">Photo pending — drop into /assets</span>
+        <img src="assets/hero-reading.jpg" alt="Zain Syed reading at a desk" width="1200" height="1600" loading="eager">
       </div>
       <div class="photo-skyline">
-        <span class="photo-caption">Accent photo pending</span>
+        <img src="assets/hero-nyc.jpg" alt="New York City skyline at dusk" width="1200" height="1600" loading="eager">
       </div>
     </div>
   </div>
