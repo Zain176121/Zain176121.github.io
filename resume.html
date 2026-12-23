@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zain Syed — Résumé</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    --bg:#F6F7F9; --bg-raised:#FFFFFF; --ink:#1A2230; --ink-soft:#5B6472; --ink-faint:#8891A0;
+    --line:#DDE2E8; --accent:#2F4B7C; --accent-ink:#FFFFFF; --accent-soft:#E7ECF4;
+    --brass:#8C7A63; --tag-bg:#EEF1F5; --tag-ink:#3C4452;
+    --shadow: 0 1px 2px rgba(26,34,48,0.04), 0 8px 24px rgba(26,34,48,0.06);
+  }
+  /* Light-only by design decision in the PRD — no dark mode toggle. */
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans', system-ui, sans-serif; line-height:1.55;}
+  h1,h2,h3{font-family:'Archivo', system-ui, sans-serif; text-wrap:balance; margin:0;}
+  a{color:var(--accent);}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .topbar{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line);}
+  .topbar .wrap{max-width:760px; margin:0 auto; padding:0 28px; height:58px; display:flex; align-items:center; justify-content:space-between;}
+  .back{font-size:14px; color:var(--ink-soft); text-decoration:none; font-weight:500;}
+  .back:hover{color:var(--ink);}
+  .dl-btn{
+    font-family:'IBM Plex Sans',sans-serif; font-weight:600; font-size:14px; padding:9px 16px;
+    border-radius:7px; background:var(--accent); color:var(--accent-ink); border:none; cursor:not-allowed; opacity:.55;
+  }
+  .page{max-width:760px; margin:0 auto; padding:48px 28px 100px; background:var(--bg-raised); box-shadow:var(--shadow); border:1px solid var(--line); border-radius:14px; margin-top:28px; margin-bottom:48px;}
+
+  .r-header{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; border-bottom:2px solid var(--ink); padding-bottom:16px; margin-bottom:26px; flex-wrap:wrap;}
+  .r-header h1{font-size:30px; font-weight:800;}
+  .r-header .easter-egg{font-size:13px; color:var(--brass); font-weight:600; margin-top:4px;}
+  .r-contact{font-size:13px; color:var(--ink-soft); text-align:right; line-height:1.7;}
+  .r-contact a{color:var(--ink-soft); text-decoration:none;}
+  .r-contact a:hover{color:var(--accent);}
+
+  .r-section{margin-bottom:24px;}
+  .r-section h2{
+    font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--accent);
+    font-family:'IBM Plex Mono',monospace; font-weight:500; border-bottom:1px solid var(--line); padding-bottom:6px; margin-bottom:12px;
+  }
+  .r-entry{margin-bottom:14px;}
+  .r-entry:last-child{margin-bottom:0;}
+  .r-row{display:flex; justify-content:space-between; gap:12px; font-size:14.5px; flex-wrap:wrap;}
+  .r-row .org{font-weight:700;}
+  .r-row .when{color:var(--ink-faint); font-family:'IBM Plex Mono',monospace; font-size:12.5px; white-space:nowrap;}
+  .r-role{font-size:13.5px; color:var(--ink-soft); font-style:italic; margin:2px 0 6px;}
+  ul.bullets{margin:0; padding-left:18px; font-size:14px; color:var(--ink-soft);}
+  ul.bullets li{margin-bottom:3px;}
+
+  .skills-row{display:grid; grid-template-columns:110px 1fr; gap:10px; font-size:13.5px; margin-bottom:6px;}
+  .skills-row .cat{font-weight:600; color:var(--ink);}
+  .skills-row .vals{color:var(--ink-soft);}
+
+  @media (max-width:640px){
+    .r-header{flex-direction:column;}
+    .r-contact{text-align:left;}
+    .r-row{flex-direction:column; gap:2px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="back" href="index.html">← Back to site</a>
+    <a class="dl-btn" href="zain-syed-resume.pdf" download style="text-decoration:none;display:inline-block;opacity:1;cursor:pointer;">Download PDF</a>
+  </div>
+</div>
+
+<main class="page">
+
+  <div class="r-header">
+    <div>
+      <h1>Zain Syed</h1>
+      <div class="easter-egg">Motorcycle enthusiast — CBR300R</div>
+    </div>
+    <div class="r-contact">
+      Ottawa, ON<br>
+      <a href="mailto:zsyed1761@gmail.com">zsyed1761@gmail.com</a><br>
+      <a href="https://linkedin.com/in/nizamuddin-syed2">linkedin.com/in/nizamuddin-syed2</a><br>
+      github.com/— <span class="mono" style="font-size:11px;">(pending)</span>
+    </div>
+  </div>
+
+  <div class="r-section">
+    <h2>Education</h2>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">Carleton University — Bachelor of Information Technology: Network Technology</span><span class="when">Sep 2023 — Apr 2028</span></div>
+      <div class="r-role">Co-op program with Algonquin College · CCNA certification in progress · 2023 Carleton Entrance Scholarship</div>
+    </div>
+  </div>
+
+  <div class="r-section">
+    <h2>Experience</h2>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">Enel X</span><span class="when">May 2025 — Aug 2025</span></div>
+      <div class="r-role">IT Analyst Intern</div>
+      <ul class="bullets">
+        <li>Triaged 50+ security alerts weekly, prioritizing by severity and escalation path</li>
+        <li>Ran vulnerability assessments and patched 20+ production systems</li>
+        <li>Configured 15+ switches, routers, and access points; provided end-user support</li>
+      </ul>
+    </div>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">NUXO Detailing</span><span class="when">Apr 2024 — Present</span></div>
+      <div class="r-role">Co-Owner · Ottawa, ON · nuxo.ca</div>
+      <ul class="bullets">
+        <li>Co-built and run a mobile detailing business with online booking, a POS system, Google Ads, and social media</li>
+        <li>Grew to 300+ clients with a 5-star rating</li>
+      </ul>
+    </div>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">Costco Wholesale</span><span class="when">Aug 2023 — Present</span></div>
+      <div class="r-role">Sales Assistant, Electronics</div>
+      <ul class="bullets">
+        <li>Handled member questions, account issues, and credit card/membership upgrades in a high-volume team environment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="r-section">
+    <h2>Projects</h2>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">ML Intrusion Detection System</span><span class="when">NET4011, Python/TensorFlow</span></div>
+      <ul class="bullets">
+        <li>Trained a neural network on the Bot-IoT dataset, comparing three network sizes</li>
+        <li>Best model reached 99.93% accuracy and 99.9% recall on attack flows (733,110 / 733,598)</li>
+      </ul>
+    </div>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">Caching Gateway for File Downloads</span><span class="when">NET4005, Python/Sockets</span></div>
+      <ul class="bullets">
+        <li>Built a 2-file LRU cache in front of three file servers</li>
+        <li>Cut total time for 16 requests from 57.2s to 36.8s (36% faster)</li>
+      </ul>
+    </div>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">Secure Messaging App</span><span class="when">NET4005, Python</span></div>
+      <ul class="bullets">
+        <li>Built client/server messaging over TCP using RSA-2048, AES-256-GCM, SHA-256 signatures, and tamper tests</li>
+      </ul>
+    </div>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">Nokia MPLS &amp; VPN Lab</span><span class="when">Apr 2026</span></div>
+      <ul class="bullets">
+        <li>Built a 5-router VPLS with OSPF/OSPFv3, MP-BGP (IPv4/IPv6), LDP over RSVP, standby paths, and fast reroute on Nokia SR Linux</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="r-section">
+    <h2>Leadership</h2>
+    <div class="r-entry">
+      <div class="r-row"><span class="org">Carleton Cybersecurity Club — Member</span><span class="when">Sep 2025 — Present</span></div>
+      <div class="r-role">Weekly hands-on workshops, Capture the Flag events, talks with security professionals</div>
+    </div>
+  </div>
+
+  <div class="r-section">
+    <h2>Skills</h2>
+    <div class="skills-row"><span class="cat">Languages</span><span class="vals">Python, C, C++, Java, SQL, HTML, CSS, JavaScript</span></div>
+    <div class="skills-row"><span class="cat">Networking</span><span class="vals">Routing &amp; switching, subnetting, OSPF, BGP, EIGRP, MPLS, VLANs, NAT, ACLs, Wireshark, Packet Tracer</span></div>
+    <div class="skills-row"><span class="cat">Tools</span><span class="vals">Linux, Git, PowerShell, VMware Fusion, Cisco CLI, Juniper Junos, Nokia SR Linux</span></div>
+    <div class="skills-row"><span class="cat">ML</span><span class="vals">TensorFlow/Keras, scikit-learn, pandas</span></div>
+  </div>
+
+</main>
+
+</body>
+</html>
