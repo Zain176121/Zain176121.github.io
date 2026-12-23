@@ -147,6 +147,11 @@
   .about-grid{display:grid; grid-template-columns:1.3fr 0.7fr; gap:56px;}
   .about-grid p{color:var(--ink-soft); font-size:16px; max-width:62ch;}
   .interest-chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;}
+  .outside-photo{
+    display:block; width:100%; max-width:300px; height:auto; aspect-ratio:4/3; object-fit:cover;
+    object-position:45% 70%; border-radius:12px; border:1px solid var(--line);
+    box-shadow:var(--shadow); margin-top:16px;
+  }
   .chip{
     font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--tag-ink);
     background:var(--tag-bg); border:1px solid var(--line); padding:7px 12px; border-radius:999px;
@@ -325,12 +330,13 @@
       <p>Outside of class, I co-own NUXO Detailing, a mobile car detailing business in Ottawa I run with a friend — online booking, a POS system, and social media included.</p>
       <h3 class="mono" style="font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);margin:28px 0 10px;">Outside of work</h3>
       <div class="interest-chips">
-        <span class="chip">Motorcycles (CBR300R)</span>
+        <span class="chip">Motorcycles</span>
         <span class="chip">Cars</span>
         <span class="chip">Soccer · volleyball · badminton</span>
         <span class="chip">Photography</span>
         <span class="chip">A soft spot for a good skyline</span>
       </div>
+      <img class="outside-photo" src="assets/hero-motorcycle.jpg" alt="Motorcycle" width="1200" height="1600">
     </div>
     <div class="side-card">
       <h3>At a glance</h3>
