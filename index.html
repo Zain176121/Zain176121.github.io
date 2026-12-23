@@ -20,74 +20,46 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root{
-    --bg:#F6F7F9;
-    --bg-raised:#FFFFFF;
-    --strip:#EEF1F5;
-    --ink:#1A2230;
-    --ink-soft:#5B6472;
-    --ink-faint:#8891A0;
-    --line:#DDE2E8;
-    --accent:#2F4B7C;
-    --accent-ink:#FFFFFF;
-    --accent-soft:#E7ECF4;
-    --brass:#8C7A63;
-    --brass-soft:#F1EEE8;
-    --tag-bg:#EEF1F5;
-    --tag-ink:#3C4452;
-    --shadow: 0 1px 2px rgba(26,34,48,0.04), 0 8px 24px rgba(26,34,48,0.06);
+    --bg:#0F1420; --bg-raised:#161C28; --strip:#121825;
+    --ink:#E8ECF3; --ink-soft:#9AA7BC; --ink-faint:#5E6B82;
+    --line:#232B3A; --accent:#5B8DEF; --accent-ink:#06101F; --accent-soft:#16213A;
+    --signal:#2FE6C9; --signal-soft:#0E2E2C; --brass:#D4B36A;
+    --tag-bg:#151C29; --tag-ink:#AEBAC9;
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 10px 32px rgba(0,0,0,0.45);
+    --glow: 0 0 0 1px rgba(47,230,201,0.4), 0 0 28px rgba(47,230,201,0.3);
   }
-  /* Light-only by design decision in the PRD — no dark mode toggle, so no
-     prefers-color-scheme or [data-theme] overrides here on purpose. */
-
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'IBM Plex Sans', system-ui, sans-serif;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
+    margin:0; background:var(--bg); color:var(--ink); font-family:'IBM Plex Sans', system-ui, sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(91,141,239,0.05) 0 1px, transparent 1px 48px),
+      repeating-linear-gradient(90deg, rgba(91,141,239,0.05) 0 1px, transparent 1px 48px);
   }
-  h1,h2,h3{
-    font-family:'Archivo', system-ui, sans-serif;
-    text-wrap:balance;
-    margin:0;
-    letter-spacing:-0.01em;
-  }
+  h1,h2,h3{font-family:'Archivo', system-ui, sans-serif; text-wrap:balance; margin:0; letter-spacing:-0.01em;}
   a{color:inherit;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
   .mono{font-family:'IBM Plex Mono', monospace;}
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
-    letter-spacing:0.08em;
-    text-transform:uppercase;
-    color:var(--accent);
-    font-weight:500;
-  }
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:500;}
+
+  /* banner */
+  .devnote{background:#06090F; color:#fff; font-family:'IBM Plex Mono',monospace; font-size:12.5px; text-align:center; padding:8px 16px;}
+  .devnote b{color:var(--signal);}
 
   /* NAV */
-  nav{
-    position:sticky; top:0; z-index:50;
-    background:var(--bg);
-    border-bottom:1px solid var(--line);
-  }
-  nav .wrap{
-    display:flex; align-items:center; justify-content:space-between;
-    height:64px;
-  }
-  .brand{font-family:'Archivo', sans-serif; font-weight:700; font-size:18px; text-decoration:none;}
+  nav{position:sticky; top:0; z-index:50; background:rgba(15,20,32,0.82); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{font-family:'Archivo', sans-serif; font-weight:700; font-size:18px; text-decoration:none; display:flex; align-items:center; gap:9px;}
+  .pulse-dot{position:relative; width:8px; height:8px; border-radius:50%; background:var(--signal); flex-shrink:0;}
+  .pulse-dot::after{content:''; position:absolute; inset:-5px; border-radius:50%; border:1.5px solid var(--signal); animation:pulse-ring 2.2s ease-out infinite;}
+  @keyframes pulse-ring{0%{transform:scale(0.4); opacity:1;} 100%{transform:scale(2.2); opacity:0;}}
   .navlinks{display:flex; gap:28px; list-style:none; margin:0; padding:0;}
-  .navlinks a{
-    font-size:14.5px; font-weight:500; text-decoration:none; color:var(--ink-soft);
-    padding:4px 2px; border-bottom:2px solid transparent;
-  }
-  .navlinks a:hover, .navlinks a:focus-visible{color:var(--ink); border-color:var(--accent); outline:none;}
-  .nav-resume{
-    font-size:14px; font-weight:600; color:var(--accent-ink); background:var(--accent);
-    padding:9px 16px; border-radius:7px; text-decoration:none; white-space:nowrap;
-  }
+  .navlinks a{position:relative; font-size:14.5px; font-weight:500; text-decoration:none; color:var(--ink-soft); padding:4px 1px;}
+  .navlinks a::after{content:''; position:absolute; left:0; right:100%; bottom:-1px; height:2px; background:var(--signal); transition:right .25s ease;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:hover::after{right:0;}
+  .nav-resume{font-size:14px; font-weight:600; color:var(--accent-ink); background:var(--accent); padding:9px 16px; border-radius:7px; text-decoration:none; white-space:nowrap; transition:box-shadow .25s ease, transform .15s ease;}
+  .nav-resume:hover{box-shadow:var(--glow); transform:translateY(-1px);}
   .nav-right{display:flex; align-items:center; gap:16px;}
   .nav-toggle{
     display:none; width:36px; height:36px; border-radius:7px; border:1px solid var(--line);
@@ -103,22 +75,12 @@
   nav.nav-open .nav-toggle span::before{transform:translateY(5px) rotate(45deg);}
   nav.nav-open .nav-toggle span::after{transform:translateY(-5px) rotate(-45deg);}
 
-  /* HERO */
-  .hero{padding:72px 0 96px;}
-  .hero-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;}
-  .hero h1{font-size:52px; font-weight:800; margin:14px 0 18px; line-height:1.05;}
-  .hero p.tagline{font-size:18.5px; color:var(--ink-soft); max-width:46ch; margin:0 0 28px;}
-  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:22px;}
-  .btn{
-    font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:15px;
-    padding:13px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
-    border:1px solid transparent; cursor:pointer;
-  }
-  .btn-primary{background:var(--accent); color:var(--accent-ink);}
-  .btn-primary:hover{opacity:0.92;}
-  .btn-outline{background:transparent; border-color:var(--line); color:var(--ink);}
-  .btn-outline:hover{border-color:var(--ink-soft);}
-  .aside-note{font-size:14px; color:var(--ink-faint); font-style:italic;}
+  /* HERO + canvas */
+  .hero{position:relative; padding:64px 0 90px; overflow:hidden;}
+  #netCanvas{position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity:0.8;}
+  .hero .wrap{position:relative; z-index:1;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;}
+  .hero-left{max-width:620px;}
 
   .photo-collage{position:relative; height:460px;}
   .photo-main{
@@ -131,17 +93,60 @@
   .photo-skyline{
     position:absolute; right:0; bottom:0; width:54%; height:216px;
     border-radius:14px; border:4px solid var(--bg);
-    box-shadow:0 10px 30px rgba(26,34,48,0.18), 0 2px 8px rgba(26,34,48,0.1);
+    box-shadow:0 10px 30px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.3);
     overflow:hidden;
   }
   .photo-skyline img{width:100%; height:100%; object-fit:cover; object-position:50% 35%; display:block;}
+  .hero h1{font-size:52px; font-weight:800; margin:14px 0 18px; line-height:1.05;}
+  .hero p.tagline{font-size:18.5px; color:var(--ink-soft); max-width:50ch; margin:0 0 28px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px;}
+  .btn{font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:15px; padding:13px 22px; border-radius:8px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; border:1px solid transparent; cursor:pointer; transition:box-shadow .25s ease, transform .15s ease;}
+  .btn-primary{background:var(--accent); color:var(--accent-ink);}
+  .btn-primary:hover{box-shadow:var(--glow); transform:translateY(-1px);}
+  .btn-outline{background:var(--bg-raised); border-color:var(--line); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--signal); color:var(--signal); box-shadow:0 0 0 1px rgba(14,201,201,0.25);}
+
+  /* terminal */
+  .terminal{
+    background:#0D1117; border-radius:12px; border:1px solid #1E2630; box-shadow:0 20px 50px rgba(13,17,23,0.35);
+    font-family:'IBM Plex Mono',monospace; font-size:13.5px; max-width:560px; overflow:hidden;
+  }
+  .terminal-bar{display:flex; align-items:center; gap:7px; padding:10px 14px; background:#161B22; border-bottom:1px solid #1E2630;}
+  .terminal-bar span{width:10px; height:10px; border-radius:50%; display:inline-block; flex-shrink:0;}
+  .terminal-bar span:nth-child(1){background:#FF5F56;}
+  .terminal-bar span:nth-child(2){background:#FFBD2E;}
+  .terminal-bar span:nth-child(3){background:#27C93F;}
+  .terminal-bar .tlabel{margin-left:8px; color:#6E7681; font-size:11.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .terminal-body{padding:18px 20px 22px; color:#C9D1D9; min-height:128px;}
+  .terminal-body .line{white-space:pre; margin:0 0 4px;}
+  .terminal-body .prompt{color:var(--signal);}
+  .terminal-body .ok{color:#3FB950;}
+  .caret{display:inline-block; width:7px; height:15px; background:var(--signal); vertical-align:-2px; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  .reveal-stagger > *{opacity:0; transform:translateY(16px); transition:opacity .55s ease, transform .55s ease;}
+  .reveal-stagger.in > *{opacity:1; transform:translateY(0);}
+  .reveal-stagger.in > *:nth-child(1){transition-delay:.03s;}
+  .reveal-stagger.in > *:nth-child(2){transition-delay:.09s;}
+  .reveal-stagger.in > *:nth-child(3){transition-delay:.15s;}
+  .reveal-stagger.in > *:nth-child(4){transition-delay:.21s;}
+  .reveal-stagger.in > *:nth-child(5){transition-delay:.27s;}
+  .reveal-stagger.in > *:nth-child(6){transition-delay:.33s;}
 
   /* SECTION SCAFFOLD */
-  section{padding:88px 0;}
+  section{padding:88px 0; position:relative;}
   section.strip{background:var(--strip);}
   .section-head{margin-bottom:44px; max-width:60ch;}
   .section-head .eyebrow{display:block; margin-bottom:10px;}
   .section-head h2{font-size:30px; font-weight:700;}
+
+  /* signal divider between sections */
+  .signal-divider{position:relative; height:1px; background:var(--line); overflow:visible;}
+  .signal-divider .pulse{position:absolute; top:-2px; width:5px; height:5px; border-radius:50%; background:var(--signal); box-shadow:0 0 10px 2px rgba(14,201,201,0.6); animation:travel 4.5s linear infinite;}
+  @keyframes travel{0%{left:-2%;} 100%{left:102%;}}
 
   /* ABOUT */
   .about-grid{display:grid; grid-template-columns:1.3fr 0.7fr; gap:56px;}
@@ -152,55 +157,39 @@
     object-position:45% 70%; border-radius:12px; border:1px solid var(--line);
     box-shadow:var(--shadow); margin-top:16px;
   }
-  .chip{
-    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--tag-ink);
-    background:var(--tag-bg); border:1px solid var(--line); padding:7px 12px; border-radius:999px;
-  }
-  .side-card{
-    background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; padding:22px;
-    box-shadow:var(--shadow);
-  }
+  .chip{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--tag-ink); background:var(--tag-bg); border:1px solid var(--line); padding:7px 12px; border-radius:999px; transition:border-color .2s ease, color .2s ease, box-shadow .2s ease;}
+  .chip:hover{border-color:var(--signal); color:var(--signal); box-shadow:0 0 0 1px rgba(47,230,201,0.25);}
+  .side-card{background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; padding:22px; box-shadow:var(--shadow);}
   .side-card h3{font-size:13px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin-bottom:14px; font-family:'IBM Plex Mono',monospace; font-weight:500;}
   .fact{display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
   .fact:last-child{border-bottom:none;}
   .fact .k{color:var(--ink-faint);}
   .fact .v{color:var(--ink); text-align:right; font-weight:500;}
 
-  /* EXPERIENCE */
-  .xp-list{display:flex; flex-direction:column;}
-  .xp-row{
-    display:grid; grid-template-columns:200px 1fr; gap:28px;
-    padding:28px 0; border-top:1px solid var(--line);
-  }
-  .xp-row:last-child{border-bottom:1px solid var(--line);}
-  .xp-when{font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--ink-faint); padding-top:2px;}
+  /* EXPERIENCE — network path timeline */
+  .xp-path{position:relative; padding-left:34px;}
+  .xp-path::before{content:''; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--signal), var(--line) 85%);}
+  .xp-row{position:relative; padding:0 0 40px;}
+  .xp-row:last-child{padding-bottom:0;}
+  .xp-node{position:absolute; left:-34px; top:2px; width:16px; height:16px; border-radius:50%; background:var(--bg-raised); border:2px solid var(--signal); box-shadow:0 0 0 4px var(--signal-soft);}
+  .xp-when{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-faint); margin-bottom:4px;}
   .xp-org{font-size:18px; font-weight:700; font-family:'Archivo',sans-serif;}
   .xp-role{color:var(--accent); font-weight:500; font-size:14.5px; margin:3px 0 10px;}
   .xp-row p{margin:0; color:var(--ink-soft); font-size:15px; max-width:62ch;}
 
   /* PROJECTS */
-  .project-featured{
-    display:grid; grid-template-columns:1fr 1fr; gap:0;
-    background:var(--bg-raised); border:1px solid var(--line); border-radius:14px; overflow:hidden;
-    box-shadow:var(--shadow); margin-bottom:28px;
-  }
-  .project-featured .pf-visual{
-    background:linear-gradient(145deg, var(--accent-soft), var(--bg-raised));
-    padding:28px; display:flex; flex-direction:column; justify-content:center; gap:14px;
-    border-right:1px solid var(--line);
-  }
+  .project-featured{display:grid; grid-template-columns:1fr 1fr; gap:0; background:var(--bg-raised); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:28px; transition:box-shadow .3s ease, transform .3s ease;}
+  .project-featured:hover{box-shadow:var(--glow), var(--shadow); transform:translateY(-2px);}
+  .project-featured .pf-visual{background:linear-gradient(145deg, var(--accent-soft), var(--bg-raised)); padding:28px; display:flex; flex-direction:column; justify-content:center; gap:14px; border-right:1px solid var(--line);}
   .metric-big{font-family:'Archivo',sans-serif; font-size:44px; font-weight:800; color:var(--accent);}
   .metric-label{font-size:13px; color:var(--ink-soft);}
   .pf-body{padding:28px;}
   .badge-row{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
   .tag{font-family:'IBM Plex Mono',monospace; font-size:11.5px; background:var(--tag-bg); color:var(--tag-ink); padding:5px 10px; border-radius:6px;}
   .featured-flag{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--brass); font-weight:500; margin-bottom:8px; display:block;}
-
   .project-grid{display:grid; grid-template-columns:repeat(2, 1fr); gap:20px;}
-  .project-card{
-    background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; padding:22px;
-    box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px;
-  }
+  .project-card{background:var(--bg-raised); border:1px solid var(--line); border-radius:12px; padding:22px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; transition:box-shadow .25s ease, transform .25s ease, border-color .25s ease;}
+  .project-card:hover{box-shadow:var(--glow); transform:translateY(-3px); border-color:transparent;}
   .project-card h3{font-size:17px;}
   .project-card p{margin:0; color:var(--ink-soft); font-size:14.5px;}
 
@@ -210,24 +199,22 @@
   .skill-group .chip{display:inline-block; margin:0 6px 6px 0;}
 
   /* GITHUB */
-  .github-card{
-    background:var(--bg-raised); border:1px solid var(--line); border-radius:14px; padding:28px;
-    box-shadow:var(--shadow);
-  }
+  .github-card{background:var(--bg-raised); border:1px solid var(--line); border-radius:14px; padding:28px; box-shadow:var(--shadow);}
   .gh-head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:18px; flex-wrap:wrap; gap:8px;}
   .gh-head h3{font-size:16px;}
   .gh-note{font-size:13px; color:var(--ink-faint); font-style:italic;}
   .contrib-grid{display:grid; grid-template-columns:repeat(26, 1fr); gap:3px;}
-  .contrib-grid span{aspect-ratio:1; border-radius:2px; background:var(--tag-bg);}
+  .contrib-grid span{aspect-ratio:1; border-radius:2px; background:var(--tag-bg); transition:background .4s ease;}
 
   /* CONTACT */
   .contact-wrap{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:28px;}
   .contact-wrap h2{font-size:34px; max-width:14ch;}
   .contact-links{display:flex; flex-direction:column; gap:10px; align-items:flex-end;}
-  .contact-links a{font-size:16px; text-decoration:none; color:var(--ink); font-weight:500;}
-  .contact-links a:hover{color:var(--accent);}
-  footer{border-top:1px solid var(--line); padding:26px 0; }
-  footer .wrap{display:flex; justify-content:space-between; font-size:13px; color:var(--ink-faint); flex-wrap:wrap; gap:8px;}
+  .contact-links a{font-size:16px; text-decoration:none; color:var(--ink); font-weight:500; transition:color .2s ease;}
+  .contact-links a:hover{color:var(--signal);}
+  footer{border-top:1px solid var(--line); padding:26px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink-faint); flex-wrap:wrap; gap:8px;}
+  .status-chip{display:inline-flex; align-items:center; gap:6px; font-family:'IBM Plex Mono',monospace; font-size:11.5px;}
 
   @media (max-width: 860px){
     .hero-grid, .about-grid, .project-featured{grid-template-columns:1fr;}
@@ -235,12 +222,10 @@
     .photo-collage{height:320px; margin-top:44px;}
     .project-grid{grid-template-columns:1fr;}
     .skills-grid{grid-template-columns:repeat(2,1fr);}
-    .xp-row{grid-template-columns:1fr; gap:6px;}
     .contact-wrap{align-items:flex-start;}
     .contact-links{align-items:flex-start;}
     .contrib-grid{grid-template-columns:repeat(14,1fr);}
   }
-
   @media (max-width: 700px){
     .navlinks{
       display:flex; flex-direction:column; gap:0; position:absolute; left:0; right:0; top:64px;
@@ -248,7 +233,8 @@
       max-height:0; overflow:hidden; transition:max-height .22s ease;
     }
     .navlinks li{width:100%;}
-    .navlinks a{display:block; padding:14px 32px; border-bottom:1px solid var(--line); border-left:0;}
+    .navlinks a{display:block; padding:14px 32px; border-bottom:1px solid var(--line);}
+    .navlinks a::after{display:none;}
     nav.nav-open .navlinks{max-height:320px;}
     .nav-toggle{display:flex;}
   }
@@ -257,13 +243,17 @@
     .hero h1{font-size:32px;}
     .contact-wrap h2{font-size:26px;}
   }
+  @media (prefers-reduced-motion: reduce){
+    .pulse-dot::after, .signal-divider .pulse, .caret{animation:none;}
+    .reveal, .reveal-stagger > *{transition:none; opacity:1; transform:none;}
+  }
 </style>
 </head>
 <body>
 
 <nav id="site-nav">
   <div class="wrap">
-    <a class="brand" href="#top">Zain Syed</a>
+    <a class="brand" href="#top"><span class="pulse-dot"></span>Zain Syed</a>
     <ul class="navlinks">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -297,37 +287,45 @@
 </script>
 
 <header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Network &amp; Security — Co-op Student</span>
-      <h1>Zain Syed</h1>
-      <p class="tagline">Carleton BIT: Network Technology student working toward CCNA — triaging real alerts and patching real systems at Enel X, with a Cybersecurity Club habit and a mobile detailing business on the side.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="resume.html">View résumé</a>
-        <a class="btn btn-outline" href="mailto:zsyed1761@gmail.com">Email me</a>
+  <canvas id="netCanvas"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-left reveal in">
+        <span class="eyebrow">Network &amp; Security — Co-op Student</span>
+        <h1>Zain Syed</h1>
+        <p class="tagline">Carleton BIT: Network Technology student working toward CCNA — triaging real alerts and patching real systems at Enel X, with a Cybersecurity Club habit and a mobile detailing business on the side.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="resume.html">View résumé</a>
+          <a class="btn btn-outline" href="mailto:zsyed1761@gmail.com">Email me</a>
+        </div>
+        <div class="terminal" style="transition-delay:.15s;">
+          <div class="terminal-bar"><span></span><span></span><span></span><span class="tlabel">zsh — zain@carleton</span></div>
+          <div class="terminal-body" id="termBody"></div>
+        </div>
       </div>
-      <p class="aside-note">Also known to disappear under a motorcycle on weekends — currently a CBR300R.</p>
-    </div>
-    <div class="photo-collage">
-      <div class="photo-main">
-        <img src="assets/hero-reading.jpg" alt="Zain Syed reading at a desk" width="1200" height="1600" loading="eager">
-      </div>
-      <div class="photo-skyline">
-        <img src="assets/hero-nyc.jpg" alt="New York City skyline at dusk" width="1200" height="1600" loading="eager">
+      <div class="photo-collage reveal in" style="transition-delay:.2s;">
+        <div class="photo-main">
+          <img src="assets/hero-reading.jpg" alt="Zain Syed reading at a desk" width="1200" height="1600" loading="eager">
+        </div>
+        <div class="photo-skyline">
+          <img src="assets/hero-nyc.jpg" alt="New York City skyline at dusk" width="1200" height="1600" loading="eager">
+        </div>
       </div>
     </div>
   </div>
 </header>
 
+<div class="signal-divider"><div class="pulse"></div></div>
+
 <section id="about">
   <div class="wrap about-grid">
-    <div>
+    <div class="reveal">
       <div class="section-head">
         <span class="eyebrow">About</span>
         <h2>Still early, already building real things</h2>
       </div>
       <p>I'm a Bachelor of Information Technology: Network Technology student at Carleton University (with Algonquin College), in the co-op stream since September 2023, based in Ottawa. My focus is networking and security — I'm working toward CCNA certification and spend my weekly hands-on hours with Carleton's Cybersecurity Club, between workshops and Capture the Flag events.</p>
-      <p>Outside of class, I co-own NUXO Detailing, a mobile car detailing business in Ottawa I run with a friend — online booking, a POS system, and social media included.</p>
+      <p>Outside of class, I co-own NUXO Detailing, a mobile car detailing business in Ottawa I run with a friend.</p>
       <h3 class="mono" style="font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);margin:28px 0 10px;">Outside of work</h3>
       <div class="interest-chips">
         <span class="chip">Motorcycles</span>
@@ -338,7 +336,7 @@
       </div>
       <img class="outside-photo" src="assets/hero-motorcycle.jpg" alt="Motorcycle" width="1200" height="1600">
     </div>
-    <div class="side-card">
+    <div class="side-card reveal" style="transition-delay:.1s;">
       <h3>At a glance</h3>
       <div class="fact"><span class="k">Program</span><span class="v">BIT: Network Technology</span></div>
       <div class="fact"><span class="k">School</span><span class="v">Carleton + Algonquin</span></div>
@@ -350,49 +348,50 @@
   </div>
 </section>
 
+<div class="signal-divider"><div class="pulse" style="animation-delay:1.5s;"></div></div>
+
 <section class="strip" id="experience">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Experience</span>
       <h2>Where the work has actually happened</h2>
     </div>
-    <div class="xp-list">
+    <div class="xp-path reveal-stagger">
       <div class="xp-row">
+        <span class="xp-node"></span>
         <div class="xp-when">Apr 2024 — present</div>
-        <div>
-          <div class="xp-org">NUXO Detailing</div>
-          <div class="xp-role">Co-Owner · Ottawa, ON</div>
-          <p>Co-run a mobile car detailing business with a friend — online booking, a POS system, Google Ads, and social media. 300+ clients so far, 5-star rating.</p>
-        </div>
+        <div class="xp-org">NUXO Detailing</div>
+        <div class="xp-role">Co-Owner · Ottawa, ON</div>
+        <p>Co-run a mobile car detailing business with a friend — online booking, a POS system, Google Ads, and social media. 300+ clients so far, 5-star rating.</p>
       </div>
       <div class="xp-row">
+        <span class="xp-node"></span>
         <div class="xp-when">May — Aug 2025</div>
-        <div>
-          <div class="xp-org">Enel X</div>
-          <div class="xp-role">IT Analyst Intern</div>
-          <p>Triaged 50+ security alerts a week, ran vulnerability assessments and patched 20+ production systems, and configured 15+ switches, routers, and access points — plus end-user support.</p>
-        </div>
+        <div class="xp-org">Enel X</div>
+        <div class="xp-role">IT Analyst Intern</div>
+        <p>Triaged 50+ security alerts a week, ran vulnerability assessments and patched 20+ production systems, and configured 15+ switches, routers, and access points.</p>
       </div>
       <div class="xp-row">
+        <span class="xp-node"></span>
         <div class="xp-when">Aug 2023 — present</div>
-        <div>
-          <div class="xp-org">Costco Wholesale</div>
-          <div class="xp-role">Sales Assistant, Electronics</div>
-          <p>Member questions and account issues, credit card and membership upgrades, high-volume teamwork.</p>
-        </div>
+        <div class="xp-org">Costco Wholesale</div>
+        <div class="xp-role">Sales Assistant, Electronics</div>
+        <p>Member questions and account issues, credit card and membership upgrades, high-volume teamwork.</p>
       </div>
     </div>
   </div>
 </section>
 
+<div class="signal-divider"><div class="pulse" style="animation-delay:3s;"></div></div>
+
 <section id="projects">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Projects</span>
       <h2>Coursework that turned into real systems</h2>
     </div>
 
-    <div class="project-featured">
+    <div class="project-featured reveal">
       <div class="pf-visual">
         <div class="metric-big">99.93%</div>
         <div class="metric-label">detection accuracy on Bot-IoT botnet traffic</div>
@@ -402,17 +401,17 @@
       <div class="pf-body">
         <span class="featured-flag">Featured project</span>
         <h3 style="font-size:20px;margin-bottom:8px;">ML Intrusion Detection System</h3>
-        <p style="color:var(--ink-soft);font-size:14.5px;margin:0;">A neural network trained to spot botnet traffic in the Bot-IoT dataset, comparing three network sizes. The dataset is heavily imbalanced — precision on normal traffic lands at just 17.9%, which is the honest trade-off behind the headline number.</p>
+        <p style="color:var(--ink-soft);font-size:14.5px;margin:0;">A neural network trained to spot botnet traffic in the Bot-IoT dataset, comparing three network sizes.</p>
         <div class="badge-row">
           <span class="tag">Python</span><span class="tag">TensorFlow / Keras</span><span class="tag">scikit-learn</span>
         </div>
       </div>
     </div>
 
-    <div class="project-grid">
+    <div class="project-grid reveal-stagger">
       <div class="project-card">
         <h3>Caching Gateway for File Downloads</h3>
-        <p>A 2-file LRU cache in front of three file servers. Total time for 16 requests fell from 57.2s to 36.8s — 36% faster, all files still correct.</p>
+        <p>A 2-file LRU cache in front of three file servers. 36% faster, all files still correct.</p>
         <div class="badge-row"><span class="tag">Python</span><span class="tag">Sockets</span></div>
       </div>
       <div class="project-card">
@@ -434,13 +433,15 @@
   </div>
 </section>
 
+<div class="signal-divider"><div class="pulse" style="animation-delay:2.2s;"></div></div>
+
 <section class="strip" id="skills">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <span class="eyebrow">Skills &amp; activity</span>
       <h2>The toolbox, and the receipts</h2>
     </div>
-    <div class="skills-grid">
+    <div class="skills-grid reveal-stagger">
       <div class="skill-group">
         <h3>Languages</h3>
         <span class="chip">Python</span><span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">JavaScript</span>
@@ -459,32 +460,25 @@
       </div>
     </div>
 
-    <div class="github-card" style="margin-top:40px;">
+    <div class="github-card reveal" style="margin-top:40px;">
       <div class="gh-head">
         <h3>GitHub activity</h3>
-        <span class="gh-note">Placeholder — becomes a live contributions graph once the GitHub profile is ready</span>
+        <span class="gh-note">Placeholder — lights up like the real contributions graph once wired to the GitHub API</span>
       </div>
-      <div class="contrib-grid">
-        <!-- 7 rows x 26 cols placeholder, static opacities -->
-        <span style="opacity:.15"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.1"></span><span style="opacity:.8"></span><span style="opacity:.2"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.5"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.7"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.2"></span>
-        <span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.5"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.7"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.4"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.8"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.3"></span>
-        <span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.5"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.7"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.8"></span><span style="opacity:.2"></span>
-        <span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.5"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.7"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.5"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.3"></span>
-        <span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.5"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.7"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.8"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.4"></span>
-        <span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.5"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.7"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.2"></span>
-        <span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.4"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.5"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.2"></span><span style="opacity:.1"></span><span style="opacity:.7"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.4"></span><span style="opacity:.1"></span><span style="opacity:.3"></span><span style="opacity:.1"></span><span style="opacity:.2"></span><span style="opacity:.6"></span><span style="opacity:.1"></span><span style="opacity:.3"></span>
-      </div>
+      <div class="contrib-grid" id="ghGrid"></div>
     </div>
   </div>
 </section>
 
+<div class="signal-divider"><div class="pulse" style="animation-delay:0.7s;"></div></div>
+
 <section id="contact">
-  <div class="wrap contact-wrap">
+  <div class="wrap contact-wrap reveal">
     <h2>Let's talk networks, security, or whatever runs on four wheels.</h2>
     <div class="contact-links">
       <a href="mailto:zsyed1761@gmail.com">zsyed1761@gmail.com</a>
       <a href="https://linkedin.com/in/nizamuddin-syed2" target="_blank" rel="noopener">linkedin.com/in/nizamuddin-syed2</a>
-      <a href="#" style="color:var(--ink-faint);">github.com/— (profile pending)</a>
+      <a href="https://github.com/Zain176121" target="_blank" rel="noopener">github.com/Zain176121</a>
     </div>
   </div>
 </section>
@@ -492,9 +486,146 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Zain Syed</span>
-    <span>Ottawa, ON</span>
+    <span class="status-chip"><span class="pulse-dot" style="width:6px;height:6px;"></span> Ottawa, ON — online</span>
   </div>
 </footer>
+
+<script>
+(function(){
+  // ---- scroll reveal ----
+  var targets = document.querySelectorAll('.reveal, .reveal-stagger');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+    targets.forEach(function(t){ io.observe(t); });
+  } else {
+    targets.forEach(function(t){ t.classList.add('in'); });
+  }
+
+  // ---- terminal typing ----
+  var lines = [
+    {p:'$ ', t:'whoami', cls:''},
+    {p:'', t:'zain-syed — network & security co-op', cls:'ok'},
+    {p:'$ ', t:'ping carleton.edu --service=learning', cls:''},
+    {p:'', t:'4 packets sent, 4 received — grad: Apr 2028', cls:'ok'},
+    {p:'$ ', t:'status --certs', cls:''},
+    {p:'', t:'CCNA ......... in progress', cls:'ok'}
+  ];
+  var body = document.getElementById('termBody');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeLine(i){
+    if(i >= lines.length){ return; }
+    var L = lines[i];
+    var div = document.createElement('div');
+    div.className = 'line' + (L.cls ? ' ' + L.cls : '');
+    var promptSpan = document.createElement('span');
+    promptSpan.className = 'prompt';
+    promptSpan.textContent = L.p;
+    div.appendChild(promptSpan);
+    var textNode = document.createTextNode('');
+    div.appendChild(textNode);
+    var caret = document.createElement('span');
+    caret.className = 'caret';
+    div.appendChild(caret);
+    body.appendChild(div);
+
+    if(reduceMotion){ textNode.textContent = L.t; caret.remove(); typeLine(i+1); return; }
+
+    var ci = 0;
+    (function step(){
+      textNode.textContent = L.t.slice(0, ci);
+      ci++;
+      if(ci <= L.t.length){ setTimeout(step, 22 + Math.random()*35); }
+      else { caret.remove(); setTimeout(function(){ typeLine(i+1); }, 420); }
+    })();
+  }
+  typeLine(0);
+
+  // ---- github contrib grid filler ----
+  var grid = document.getElementById('ghGrid');
+  var cells = 7*26;
+  for(var c=0;c<cells;c++){
+    var s = document.createElement('span');
+    s.style.opacity = (0.08 + Math.random()*0.75).toFixed(2);
+    grid.appendChild(s);
+  }
+
+  // ---- network canvas background ----
+  var canvas = document.getElementById('netCanvas');
+  var ctx = canvas.getContext('2d');
+  var hero = canvas.closest('.hero');
+  var nodes = [];
+  var W, H, DPR;
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.offsetWidth; H = hero.offsetHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    canvas.style.width = W+'px'; canvas.style.height = H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var count = Math.max(14, Math.round((W*H)/26000));
+    nodes = [];
+    for(var i=0;i<count;i++){
+      nodes.push({
+        x: Math.random()*W, y: Math.random()*H,
+        vx: (Math.random()-0.5)*0.18, vy: (Math.random()-0.5)*0.18,
+        r: 1.4 + Math.random()*1.3
+      });
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  var inkLine = 'rgba(91,141,239,0.28)';
+  var inkNode = 'rgba(111,245,222,0.8)';
+  var glowNode = 'rgba(47,230,201,0.9)';
+
+  var linkDist = 150;
+  var frame = 0;
+
+  function draw(){
+    frame++;
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<nodes.length;i++){
+      var n = nodes[i];
+      n.x += n.vx; n.y += n.vy;
+      if(n.x < 0 || n.x > W) n.vx *= -1;
+      if(n.y < 0 || n.y > H) n.vy *= -1;
+    }
+    for(var a=0;a<nodes.length;a++){
+      for(var b=a+1;b<nodes.length;b++){
+        var dx = nodes[a].x-nodes[b].x, dy = nodes[a].y-nodes[b].y;
+        var d = Math.sqrt(dx*dx+dy*dy);
+        if(d < linkDist){
+          ctx.strokeStyle = inkLine;
+          ctx.lineWidth = 1;
+          ctx.globalAlpha = 1 - d/linkDist;
+          ctx.beginPath();
+          ctx.moveTo(nodes[a].x, nodes[a].y);
+          ctx.lineTo(nodes[b].x, nodes[b].y);
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    for(var k=0;k<nodes.length;k++){
+      ctx.beginPath();
+      ctx.fillStyle = inkNode;
+      ctx.shadowColor = glowNode;
+      ctx.shadowBlur = 6;
+      ctx.arc(nodes[k].x, nodes[k].y, nodes[k].r, 0, Math.PI*2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+    if(!reduceMotion) requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
 
 </body>
 </html>
